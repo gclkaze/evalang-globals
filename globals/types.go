@@ -451,6 +451,12 @@ const (
 	CAP_VersionExists
 	CAP_GetAmountOfVersions
 	CAP_CapsuleTransform
+	// BL-298: the input a person makes in a browser, through Selenium
+	// Actions (W3C) or Chrome's input events.
+	BrowserDoubleClick
+	BrowserRightClick
+	BrowserPressKeys
+	BrowserPressKeysOn
 	//SLK_ReadMessage
 )
 
@@ -1589,6 +1595,14 @@ func (e StatementOp) String() string {
 		return "capsule::getAmountOfVersions"
 	case CAP_CapsuleTransform:
 		return "capsule::capsuleTransform"
+	case BrowserDoubleClick:
+		return "browserDoubleClick"
+	case BrowserRightClick:
+		return "browserRightClick"
+	case BrowserPressKeys:
+		return "browserPressKeys"
+	case BrowserPressKeysOn:
+		return "browserPressKeysOn"
 		/*	case SLK_ReadMessage:
 			return "slack::readMessage"*/
 	default:

@@ -457,6 +457,9 @@ const (
 	BrowserRightClick
 	BrowserPressKeys
 	BrowserPressKeysOn
+	// BL-311: the run's typing delay, the wait before each character browserType
+	// types, set by the script for the rest of the run.
+	BrowserSetTypingDelay
 	//SLK_ReadMessage
 )
 
@@ -1603,6 +1606,8 @@ func (e StatementOp) String() string {
 		return "browserPressKeys"
 	case BrowserPressKeysOn:
 		return "browserPressKeysOn"
+	case BrowserSetTypingDelay:
+		return "browserSetTypingDelay"
 		/*	case SLK_ReadMessage:
 			return "slack::readMessage"*/
 	default:

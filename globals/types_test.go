@@ -1,0 +1,54 @@
+package globals
+
+import "testing"
+
+// The numeric value of an operation is part of the contract: compiled scripts
+// and the other modules carry it. A new operation goes at the end of the list,
+// so the values below, those of v1.1.101, never change.
+func TestStatementOpValuesDoNotShift(t *testing.T) {
+	cases := []struct {
+		op   StatementOp
+		want int
+		name string
+	}{
+		{NOP, 0, "nop"},
+		{BrowserOpen, 1, "browserOpen"},
+		{CAP_Connect, 429, "capsule::connect"},
+		{CAP_CapsuleTransform, 436, "capsule::capsuleTransform"},
+		{BrowserPressKeysOn, 440, "browserPressKeysOn"},
+		{BrowserSetTypingDelay, 441, "browserSetTypingDelay"},
+	}
+	for _, c := range cases {
+		if int(c.op) != c.want {
+			t.Errorf("%s = %d, want %d", c.name, int(c.op), c.want)
+		}
+		if c.op.String() != c.name {
+			t.Errorf("StatementOp(%d).String() = %q, want %q", c.want, c.op.String(), c.name)
+		}
+	}
+}
+
+// EGL-1 (BL-277): the six Keychain operations follow the last operation of
+// v1.1.101, in this order, with these names.
+func TestKeychainOps(t *testing.T) {
+	cases := []struct {
+		op   StatementOp
+		want int
+		name string
+	}{
+		{KCH_GetKey, 442, "keychain::getKey"},
+		{KCH_KeyExists, 443, "keychain::keyExists"},
+		{KCH_GetPersonalKey, 444, "keychain::getPersonalKey"},
+		{KCH_PersonalKeyExists, 445, "keychain::personalKeyExists"},
+		{KCH_GetOrganizationKey, 446, "keychain::getOrganizationKey"},
+		{KCH_OrganizationKeyExists, 447, "keychain::organizationKeyExists"},
+	}
+	for _, c := range cases {
+		if int(c.op) != c.want {
+			t.Errorf("%s = %d, want %d", c.name, int(c.op), c.want)
+		}
+		if c.op.String() != c.name {
+			t.Errorf("StatementOp(%d).String() = %q, want %q", c.want, c.op.String(), c.name)
+		}
+	}
+}

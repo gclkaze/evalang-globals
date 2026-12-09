@@ -460,6 +460,14 @@ const (
 	// BL-311: the run's typing delay, the wait before each character browserType
 	// types, set by the script for the rest of the run.
 	BrowserSetTypingDelay
+	// BL-277: the Keychain package: a key read from the keychain, or asked for,
+	// by name: the one in reach, the person's own, or the organization's.
+	KCH_GetKey
+	KCH_KeyExists
+	KCH_GetPersonalKey
+	KCH_PersonalKeyExists
+	KCH_GetOrganizationKey
+	KCH_OrganizationKeyExists
 	//SLK_ReadMessage
 )
 
@@ -1608,6 +1616,18 @@ func (e StatementOp) String() string {
 		return "browserPressKeysOn"
 	case BrowserSetTypingDelay:
 		return "browserSetTypingDelay"
+	case KCH_GetKey:
+		return "keychain::getKey"
+	case KCH_KeyExists:
+		return "keychain::keyExists"
+	case KCH_GetPersonalKey:
+		return "keychain::getPersonalKey"
+	case KCH_PersonalKeyExists:
+		return "keychain::personalKeyExists"
+	case KCH_GetOrganizationKey:
+		return "keychain::getOrganizationKey"
+	case KCH_OrganizationKeyExists:
+		return "keychain::organizationKeyExists"
 		/*	case SLK_ReadMessage:
 			return "slack::readMessage"*/
 	default:

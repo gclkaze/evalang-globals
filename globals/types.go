@@ -468,6 +468,8 @@ const (
 	KCH_PersonalKeyExists
 	KCH_GetOrganizationKey
 	KCH_OrganizationKeyExists
+	// EVAL-8: a click with modifier keys held.
+	BrowserModifierClick
 	//SLK_ReadMessage
 )
 
@@ -1628,6 +1630,8 @@ func (e StatementOp) String() string {
 		return "keychain::getOrganizationKey"
 	case KCH_OrganizationKeyExists:
 		return "keychain::organizationKeyExists"
+	case BrowserModifierClick:
+		return "browserModifierClick"
 		/*	case SLK_ReadMessage:
 			return "slack::readMessage"*/
 	default:

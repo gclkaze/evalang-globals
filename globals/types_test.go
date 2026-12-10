@@ -52,3 +52,13 @@ func TestKeychainOps(t *testing.T) {
 		}
 	}
 }
+
+// EGL-2 (BL-295): the modifier click follows the last operation of v1.1.102.
+func TestBrowserModifierClickOp(t *testing.T) {
+	if int(BrowserModifierClick) != 448 {
+		t.Errorf("BrowserModifierClick = %d, want 448", int(BrowserModifierClick))
+	}
+	if BrowserModifierClick.String() != "browserModifierClick" {
+		t.Errorf("StatementOp(448).String() = %q, want %q", BrowserModifierClick.String(), "browserModifierClick")
+	}
+}

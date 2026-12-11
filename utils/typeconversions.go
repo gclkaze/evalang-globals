@@ -122,5 +122,4 @@ func IsJSONArray(v interface{}) (res bool, t globals.JSONArrayType) {
 		return false, globals.JSON_EMPTY_ARRAY
 	}
 	panic(12)
-	return false, globals.JSON_EMPTY_ARRAY
 }

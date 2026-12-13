@@ -62,3 +62,29 @@ func TestBrowserModifierClickOp(t *testing.T) {
 		t.Errorf("StatementOp(448).String() = %q, want %q", BrowserModifierClick.String(), "browserModifierClick")
 	}
 }
+
+// BL-333: the four Webhook operations follow the last operation of v1.1.103,
+// in this order, with these names; the WEBHOOK handle type follows CAPSULE.
+func TestWebhookOps(t *testing.T) {
+	cases := []struct {
+		op   StatementOp
+		want int
+		name string
+	}{
+		{WHK_Create, 449, "webhook::create"},
+		{WHK_Run, 450, "webhook::run"},
+		{WHK_Login, 451, "webhook::login"},
+		{WHK_Logout, 452, "webhook::logout"},
+	}
+	for _, c := range cases {
+		if int(c.op) != c.want {
+			t.Errorf("%s = %d, want %d", c.name, int(c.op), c.want)
+		}
+		if c.op.String() != c.name {
+			t.Errorf("StatementOp(%d).String() = %q, want %q", c.want, c.op.String(), c.name)
+		}
+	}
+	if int(WEBHOOK) != 43 || int(CAPSULE) != 42 || WEBHOOK.String() != "Webhook" {
+		t.Errorf("WEBHOOK = %d (%q), want 43 (\"Webhook\")", int(WEBHOOK), WEBHOOK.String())
+	}
+}

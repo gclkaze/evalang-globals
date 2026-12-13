@@ -62,3 +62,26 @@ func TestBrowserModifierClickOp(t *testing.T) {
 		t.Errorf("StatementOp(448).String() = %q, want %q", BrowserModifierClick.String(), "browserModifierClick")
 	}
 }
+
+// SHOTOPS: the viewport and the screenshot operation take the next free numbers
+// after BL-333's webhook operations (449 to 452), never reused.
+func TestScreenshotOps(t *testing.T) {
+	for _, c := range []struct {
+		op   StatementOp
+		want int
+		name string
+	}{
+		{BrowserSetViewport, 453, "browserSetViewport"},
+		{BrowserCaptureToFile, 454, "browserCaptureToFile"},
+	} {
+		if int(c.op) != c.want {
+			t.Errorf("%s = %d, want %d", c.name, int(c.op), c.want)
+		}
+		if c.op.String() != c.name {
+			t.Errorf("StatementOp(%d).String() = %q, want %q", c.want, c.op.String(), c.name)
+		}
+	}
+	if int(BrowserModifierClick) != 448 {
+		t.Errorf("BrowserModifierClick = %d, want 448", int(BrowserModifierClick))
+	}
+}

@@ -484,6 +484,14 @@ const (
 	WHK_Logout StatementOp = 452
 )
 
+// SHOTOPS: the screenshot operations: the run's browser viewport, and the one
+// screenshot operation. Numbered explicitly, not by iota, and clear of the numbers
+// BL-333 took (WHK_Create..WHK_Logout, 449 to 452): the next free ones after them.
+const (
+	BrowserSetViewport   StatementOp = 453
+	BrowserCaptureToFile StatementOp = 454
+)
+
 type StatementParameterTypeBase int
 
 const (
@@ -1659,6 +1667,10 @@ func (e StatementOp) String() string {
 		return "webhook::login"
 	case WHK_Logout:
 		return "webhook::logout"
+	case BrowserSetViewport:
+		return "browserSetViewport"
+	case BrowserCaptureToFile:
+		return "browserCaptureToFile"
 		/*	case SLK_ReadMessage:
 			return "slack::readMessage"*/
 	default:

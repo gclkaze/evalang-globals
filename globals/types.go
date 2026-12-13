@@ -473,6 +473,25 @@ const (
 	//SLK_ReadMessage
 )
 
+// BL-333: the Webhook package: a script calls the customer's endpoint through
+// a handle (create), with one blocking attempt per call. Numbered explicitly,
+// not by iota: each follows BrowserModifierClick (448), the last operation of
+// the block above.
+const (
+	WHK_Create StatementOp = 449
+	WHK_Run    StatementOp = 450
+	WHK_Login  StatementOp = 451
+	WHK_Logout StatementOp = 452
+)
+
+// SHOTOPS: the screenshot operations: the run's browser viewport, and the one
+// screenshot operation. Numbered explicitly, not by iota, and clear of the numbers
+// BL-333 took (WHK_Create..WHK_Logout, 449 to 452): the next free ones after them.
+const (
+	BrowserSetViewport   StatementOp = 453
+	BrowserCaptureToFile StatementOp = 454
+)
+
 type StatementParameterTypeBase int
 
 const (
@@ -520,6 +539,10 @@ const (
 	ZUBE
 	CAPSULE
 )
+
+// BL-333: the handle type of the Webhook package, numbered explicitly: it follows
+// CAPSULE (42).
+const WEBHOOK StatementParameterTypeBase = 43
 
 type JSONStruct = map[string]interface{}
 type JSONGenericArray = []interface{}
@@ -642,6 +665,8 @@ func GetUserFriendlyType(e string) StatementParameterTypeBase {
 		return ZUBE
 	case "capsule":
 		return CAPSULE
+	case "webhook":
+		return WEBHOOK
 	case "json package":
 		{
 			return JSON_PACKAGE
@@ -730,6 +755,8 @@ func (e StatementParameterTypeBase) String() string {
 		return "Zube"
 	case CAPSULE:
 		return "Capsule"
+	case WEBHOOK:
+		return "Webhook"
 	default:
 		return "Unknown"
 	}
@@ -1632,6 +1659,18 @@ func (e StatementOp) String() string {
 		return "keychain::organizationKeyExists"
 	case BrowserModifierClick:
 		return "browserModifierClick"
+	case WHK_Create:
+		return "webhook::create"
+	case WHK_Run:
+		return "webhook::run"
+	case WHK_Login:
+		return "webhook::login"
+	case WHK_Logout:
+		return "webhook::logout"
+	case BrowserSetViewport:
+		return "browserSetViewport"
+	case BrowserCaptureToFile:
+		return "browserCaptureToFile"
 		/*	case SLK_ReadMessage:
 			return "slack::readMessage"*/
 	default:

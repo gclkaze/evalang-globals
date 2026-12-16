@@ -88,6 +88,25 @@ func TestWebhookOps(t *testing.T) {
 	}
 }
 
+// BL-333 (variant b): webhook::createSigned takes 455, unique among the operations
+// named in this file, and its name round-trips through String.
+func TestWebhookCreateSignedOp(t *testing.T) {
+	if int(WHK_CreateSigned) != 455 {
+		t.Errorf("WHK_CreateSigned = %d, want 455", int(WHK_CreateSigned))
+	}
+	if WHK_CreateSigned.String() != "webhook::createSigned" {
+		t.Errorf("StatementOp(455).String() = %q, want %q", WHK_CreateSigned.String(), "webhook::createSigned")
+	}
+	for _, other := range []StatementOp{WHK_Create, WHK_Run, WHK_Login, WHK_Logout, BrowserSetViewport, BrowserCaptureToFile} {
+		if other == WHK_CreateSigned {
+			t.Errorf("WHK_CreateSigned shares its value with %s", other.String())
+		}
+	}
+	if int(WHK_Create) != 449 || WHK_Create.String() != "webhook::create" {
+		t.Errorf("WHK_Create changed: %d %q", int(WHK_Create), WHK_Create.String())
+	}
+}
+
 // SHOTOPS: the viewport and the screenshot operation take the next free numbers
 // after BL-333's webhook operations (449 to 452), never reused.
 func TestScreenshotOps(t *testing.T) {

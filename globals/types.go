@@ -492,6 +492,13 @@ const (
 	BrowserCaptureToFile StatementOp = 454
 )
 
+// BL-333 (variant b): Webhook::createSigned, the handle with a signing secret;
+// Webhook::create stays the unsigned one (WHK_Create, 449). The next free number
+// after BrowserCaptureToFile (454), never reused.
+const (
+	WHK_CreateSigned StatementOp = 455
+)
+
 type StatementParameterTypeBase int
 
 const (
@@ -1671,6 +1678,8 @@ func (e StatementOp) String() string {
 		return "browserSetViewport"
 	case BrowserCaptureToFile:
 		return "browserCaptureToFile"
+	case WHK_CreateSigned:
+		return "webhook::createSigned"
 		/*	case SLK_ReadMessage:
 			return "slack::readMessage"*/
 	default:

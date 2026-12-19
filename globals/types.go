@@ -499,6 +499,12 @@ const (
 	WHK_CreateSigned StatementOp = 455
 )
 
+// QX-03: browserDrag, the mouse drag from one element to another. The next free
+// number after WHK_CreateSigned (455), never reused.
+const (
+	BrowserDrag StatementOp = 456
+)
+
 type StatementParameterTypeBase int
 
 const (
@@ -1680,6 +1686,8 @@ func (e StatementOp) String() string {
 		return "browserCaptureToFile"
 	case WHK_CreateSigned:
 		return "webhook::createSigned"
+	case BrowserDrag:
+		return "browserDrag"
 		/*	case SLK_ReadMessage:
 			return "slack::readMessage"*/
 	default:

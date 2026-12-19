@@ -107,6 +107,20 @@ func TestWebhookCreateSignedOp(t *testing.T) {
 	}
 }
 
+// QX-03: browserDrag takes 456, the next free number after webhook::createSigned
+// (455), and its name round-trips through String.
+func TestBrowserDragOp(t *testing.T) {
+	if int(BrowserDrag) != 456 {
+		t.Errorf("BrowserDrag = %d, want 456", int(BrowserDrag))
+	}
+	if BrowserDrag.String() != "browserDrag" {
+		t.Errorf("StatementOp(456).String() = %q, want %q", BrowserDrag.String(), "browserDrag")
+	}
+	if int(WHK_CreateSigned) != 455 {
+		t.Errorf("WHK_CreateSigned = %d, want 455", int(WHK_CreateSigned))
+	}
+}
+
 // SHOTOPS: the viewport and the screenshot operation take the next free numbers
 // after BL-333's webhook operations (449 to 452), never reused.
 func TestScreenshotOps(t *testing.T) {

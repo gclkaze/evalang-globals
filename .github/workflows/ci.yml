@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    uses: gclkaze/eva-platform/.github/workflows/go.yml@develop
+    with:
+      tidy-check: true
+    secrets:
+      EVA_MODULES_TOKEN: ${{ secrets.EVA_MODULES_TOKEN }}

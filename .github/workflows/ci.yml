@@ -1,0 +1,69 @@
+name: CI
+
+# This repo is public, so it cannot call the private shared workflow: the steps are here.
+on:
+  pull_request:
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    name: build, vet, test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      GOPRIVATE: github.com/gclkaze/*
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The newest patch release of the Go line go.mod names.
+      - name: Go line of the module
+        id: go-line
+        run: |
+          line=$(sed -n 's/^go \([0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' go.mod | head -n 1)
+          if [ -z "$line" ]; then
+            echo "::error::go.mod has no go directive"
+            exit 1
+          fi
+          echo "version=$line" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ steps.go-line.outputs.version }}
+          check-latest: true
+          cache-dependency-path: go.mod
+
+      - name: gofmt
+        run: |
+          set -euo pipefail
+          files=$(gofmt -l .)
+          if [ -n "$files" ]; then
+            printf '%s\n' "$files"
+            echo "::error title=gofmt::the files above are not gofmt-formatted"
+            exit 1
+          fi
+
+      - name: Tidy check
+        run: GOWORK=off go mod tidy -diff
+
+      - name: Build
+        run: go build -o /dev/null ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      - name: govulncheck
+        run: |
+          GOTOOLCHAIN=auto go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          "$(go env GOPATH)/bin/govulncheck" ./...

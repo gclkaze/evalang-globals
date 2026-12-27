@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [develop]
+    branches: [develop, ci/shared-go-workflow] # temporary: drop the branch before merge
 
 permissions:
   contents: read

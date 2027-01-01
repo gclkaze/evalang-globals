@@ -107,6 +107,16 @@ func TestWebhookCreateSignedOp(t *testing.T) {
 	}
 }
 
+// FS-8.7.5: Slack::sendWebhook takes 457; 456 belongs to browserDrag (QX-03).
+func TestSlackSendWebhookOp(t *testing.T) {
+	if int(SLK_SendWebhook) != 457 {
+		t.Errorf("SLK_SendWebhook = %d, want 457", int(SLK_SendWebhook))
+	}
+	if SLK_SendWebhook.String() != "slack::sendWebhook" {
+		t.Errorf("StatementOp(457).String() = %q, want %q", SLK_SendWebhook.String(), "slack::sendWebhook")
+	}
+}
+
 // SHOTOPS: the viewport and the screenshot operation take the next free numbers
 // after BL-333's webhook operations (449 to 452), never reused.
 func TestScreenshotOps(t *testing.T) {

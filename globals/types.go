@@ -499,6 +499,12 @@ const (
 	WHK_CreateSigned StatementOp = 455
 )
 
+// FS-8.7.5: Slack::sendWebhook, a post to an incoming-webhook address. 456 is
+// browserDrag's (QX-03), so this takes 457; never reused.
+const (
+	SLK_SendWebhook StatementOp = 457
+)
+
 type StatementParameterTypeBase int
 
 const (
@@ -1680,6 +1686,8 @@ func (e StatementOp) String() string {
 		return "browserCaptureToFile"
 	case WHK_CreateSigned:
 		return "webhook::createSigned"
+	case SLK_SendWebhook:
+		return "slack::sendWebhook"
 		/*	case SLK_ReadMessage:
 			return "slack::readMessage"*/
 	default:
